@@ -3,6 +3,11 @@
 Frontend React + Vite, instalable como PWA. Requiere Node.js 22 (indicado en
 `.nvmrc`).
 
+`package.json` incluye overrides de seguridad para las dependencias transitivas
+de Workbox y Capacitor que todavía declaran rangos vulnerables. Si actualizas
+esas herramientas, conserva los overrides hasta que sus dependencias upstream
+publiquen versiones corregidas.
+
 ## Desarrollo local
 
 ```bash
