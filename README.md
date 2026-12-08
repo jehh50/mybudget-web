@@ -35,3 +35,16 @@ Publica el contenido de `dist/` en el directorio web público. El archivo
 Apache/cPanel. La API debe permitir el origen web mediante `CORS_ORIGIN`.
 Para un build de Android, configura `VITE_API_URL` en `.env.app` y sigue las
 instrucciones de Capacitor del README principal del proyecto.
+
+## Desplegar en Vercel
+
+Conecta el repositorio `mybudget-web` como un proyecto separado. Vercel debe
+usar la raíz del repositorio, detectar Vite y compilar con `npm run build`;
+el directorio de salida es `dist/`. `vercel.json` habilita las rutas directas
+de la SPA, como `/reportes`.
+
+En Project Settings → Environment Variables configura `VITE_API_URL` con el
+origen público del servicio de Render, por ejemplo
+`https://mybudget-api.onrender.com`, sin `/api` al final. Es una variable de
+compilación: vuelve a desplegar después de cambiarla. En Render, configura
+`CORS_ORIGIN` con el dominio exacto de producción de Vercel.
